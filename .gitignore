@@ -1,0 +1,28 @@
+# MATLAB
+*.asv
+*.m~
+*.mat
+*.fig
+*.mlx
+slprj/
+codegen/
+*.slxc
+
+# MATLAB autosave / recovery
+*.autosave
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# ROS 2 build artifacts (if any leak in)
+build/
+install/
+log/
