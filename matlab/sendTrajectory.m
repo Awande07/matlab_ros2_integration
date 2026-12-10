@@ -44,14 +44,15 @@ function result = sendTrajectory(ros, trajectory, varargin)
     addParameter(p, 'RateHz',        50, @isnumeric);
     addParameter(p, 'Interpolate',   true, @islogical);
     addParameter(p, 'SamplesPerSeg', 10, @isnumeric);
+    addParameter(p, 'TimeScale',     1.0, @isnumeric);
     addParameter(p, 'Verbose',       true, @islogical);
     parse(p, trajectory, varargin{:});
     opts = p.Results;
 
-    dt = 1 / opts.RateHz;
+    dt = (1 / opts.RateHz) * opts.TimeScale;
     N = size(trajectory, 1);
 
-    % ---- Optional interpolation between waypoints ----
+    % ---- Interpolation between waypoints ----
     if opts.Interpolate && N >= 2
         dense = [];
         for k = 1:N-1
@@ -69,8 +70,8 @@ function result = sendTrajectory(ros, trajectory, varargin)
     if opts.Verbose
         fprintf('[sendTrajectory] Input: %d waypoints -> %d streamed samples\n', ...
             N, numSent);
-        fprintf('[sendTrajectory] Streaming @ %g Hz (est. %.2fs)\n', ...
-            opts.RateHz, numSent * dt);
+        fprintf('[sendTrajectory] Streaming @ %g Hz, time scale %g (est. %.2fs)\n', ...
+            opts.RateHz, opts.TimeScale, numSent * dt);
     end
 
     % ---- Build message once, update fields per sample ----
