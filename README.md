@@ -9,7 +9,7 @@
 
 A bridge project connecting a **MATLAB six-axis inverse kinematics and trajectory planner** with a **ROS 2 Humble / MoveIt 2** simulation. MATLAB computes full joint trajectories and streams them to the simulated arm via `/joint_states`.
 
-> **Part of a 3-project portfolio:** this integration composes
+> **Part of a 3-project :** this integration composes
 > [matlab_6axis_robot_arm](https://github.com/Awande07/matlab_6axis_robot_arm) (IK & planning)
 > and [ros2-6axis-robot-arm](https://github.com/Awande07/ros2-6axis-robot-arm) (ROS 2 / MoveIt 2).
 
@@ -21,17 +21,12 @@ A bridge project connecting a **MATLAB six-axis inverse kinematics and trajector
 | *MATLAB streams a 241-point (8s) pick-and-place trajectory* | *`move_group` confirms adoption of the final state* |
 
 ## Architecture
-┌───────────────────────────┐      /joint_states      ┌───────────────────────────┐
-│   MATLAB (Host)           │  ─────────────────────▶ │   ROS 2 Humble (Docker)   │
-│                           │      Fast DDS (UDP)     │                           │
-│  • DH parameters          │                         │  • move_group (MoveIt 2)  │
-│  • Inverse kinematics     │                         │  • robot_state_publisher  │
-│  • Quintic trajectories   │                         │  • OMPL planning pipeline │
-│  • 241-point pick & place │                         │  • six_axis_arm URDF      │
-└───────────────────────────┘                         └───────────────────────────┘
-                                                                │
-                                                                ▼
-                                                      Simulated 6-axis arm
+
+```mermaid
+graph LR
+    A[MATLAB Host<br>IK + Trajectory] -->|/joint_states<br>Fast DDS UDP| B[ROS 2 Docker<br>move_group]
+    B --> C[Simulated 6-Axis Arm]
+```
 
 
 ## Project Overview
