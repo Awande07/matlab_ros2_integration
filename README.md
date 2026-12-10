@@ -21,7 +21,6 @@ A bridge project connecting a **MATLAB six-axis inverse kinematics and trajector
 | *MATLAB streams a 241-point (8s) pick-and-place trajectory* | *`move_group` confirms adoption of the final state* |
 
 ## Architecture
-
 ┌───────────────────────────┐      /joint_states      ┌───────────────────────────┐
 │   MATLAB (Host)           │  ─────────────────────▶ │   ROS 2 Humble (Docker)   │
 │                           │      Fast DDS (UDP)     │                           │
@@ -166,18 +165,14 @@ Additional screenshots of each milestone (click to view full size):
 
 Connection	Topic Info	sendJointGoal	sendTrajectory
 
-https://docs/images/Screenshot%20from%202026-12-09%2017-54-55.png	
-https://docs/images/Screenshot%20from%202026-12-09%2017-59-12.png
-https://docs/images/Screenshot%20from%202026-12-10%2010-09-03.png
-https://docs/images/Screenshot%20from%202026-12-10%2010-35-19.png
+| Connection | Topic Info | sendJointGoal | sendTrajectory |
+| :---: | :---: | :---: | :---: |
+| ![connect](docs/images/Screenshot%20from%202026-12-09%2017-54-55.png) | ![topic](docs/images/Screenshot%20from%202026-12-09%2017-59-12.png) | ![goal](docs/images/Screenshot%20from%202026-12-10%2010-09-03.png) | ![traj](docs/images/Screenshot%20from%202026-12-10%2010-35-19.png) |
 
- ## Known Limitations
+##  Known Limitations
 
-  MATLAB cannot read MoveIt state. ROS Toolbox does not ship moveit_msgs, so /get_planning_scene must be queried from the container CLI. A future enhancement could add a ROS 2 Python bridge that republishes MoveIt state on a standard message type MATLAB can read.
-
-  Visualization modes ('plot', 'visualize') are stubbed — they warn and fall through to stream-only. A fast local animation helper (borrowed from the standalone MATLAB project's animateTrajectory) is planned for a future commit.
-
-sequence size exceeds remaining buffer appears frequently in the Fast DDS UDP log. This is a known cosmetic warning, not a failure, the messages are still delivered and adopted by move_group.
+- **MATLAB cannot read MoveIt state.** ROS Toolbox does not ship `moveit_msgs`, so `/get_planning_scene` must be queried from the container CLI. A future enhancement could add a ROS 2 Python bridge that republishes MoveIt state on a standard message type MATLAB can read.
+- **`sequence size exceeds remaining buffer`** appears frequently in the Fast DDS UDP log. This is a known cosmetic warning, not a failure — the messages are still delivered and adopted by `move_group`.
 
 ##  Skills Demonstrated
 
@@ -196,21 +191,21 @@ This project bridges the gap between high-level mathematical planning and low-le
 ## License
 
 MIT — see LICENSE.
- Author
 
-Awande Lindani Gcabashé — @Awande07
-awandelindani07@gmail.com
+ ##  Author
 
-https://img.shields.io/badge/GitHub-Awande07-181717?style=for-the-badge&logo=github
-https://img.shields.io/badge/LinkedIn-Awande%2520Gcabash%25C3%25A9-0A66C2?style=for-the-badge&logo=linkedin
+**Awande Lindani Gcabashé** — [@Awande07](https://github.com/Awande07) | awandelindani07@gmail.com
 
-     Applied Mathematics & Computer Science student
+[![GitHub](https://img.shields.io/badge/GitHub-Awande07-181717?style=for-the-badge&logo=github)](https://github.com/Awande07)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Awande%20Gcabash%C3%A9-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/awande-gcabash%C3%A9)
 
-     Robotics Technician (1 year experience)
+- BSc Applied Mathematics & Computer Science student (independent robotics & data science portfolio)
+- Robotics Technician (1 year experience)
+- Python & MATLAB developer
+- Data Science & Robotics dual-track
 
-     Python & MATLAB developer
+**About this project:** Built entirely from scratch — no tutors, no lab equipment, no physical robot — using university-provided MATLAB licenses. Demonstrates that mastering complex, industry-standard robotic architectures (ROS 2, MoveIt 2, DDS) is possible through self-directed learning.
 
-     Data Science & Robotics dual-track
 ## Acknowledgments
 
     University of South Africa - Applied Mathematics and Computer Science
